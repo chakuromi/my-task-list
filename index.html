@@ -41,6 +41,9 @@
         }
     </script>
     <style>
+        html {
+            scrollbar-gutter: stable;
+        }
         body {
             background-color: #FFFDF9;
             color: #5C4B51;
@@ -131,42 +134,42 @@
         </header>
 
         <!-- 4つのカテゴリ切り替えピル型タブ -->
-        <nav aria-label="タスクカテゴリ" class="grid grid-cols-4 gap-1.5 sm:gap-3 bg-white p-2 rounded-[24px] shadow-soft border border-pink-50 mb-5">
+        <nav aria-label="タスクカテゴリ" class="w-full grid grid-cols-4 gap-1.5 sm:gap-3 bg-white p-2 rounded-[24px] shadow-soft border border-pink-50 mb-5">
             <!-- 毎日やること -->
             <button type="button" data-tab="daily" onclick="switchTab('daily')"
-                class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-1.5 sm:px-2 rounded-[18px] text-[11px] sm:text-sm font-bold transition-all duration-200">
-                <span class="text-base sm:text-lg leading-none">☀️</span>
-                <span class="truncate max-w-full">毎日やること</span>
-                <span id="badge-daily" class="badge-count text-[11px] px-1.5 py-0.5 rounded-full font-bold leading-none">0</span>
+                class="tab-btn w-full min-w-0 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-1 sm:px-2 rounded-[18px] text-[10px] sm:text-xs md:text-sm font-bold transition-all duration-200">
+                <span class="text-base sm:text-lg leading-none shrink-0">☀️</span>
+                <span class="truncate min-w-0 max-w-full">毎日やること</span>
+                <span id="badge-daily" class="badge-count shrink-0 text-[11px] px-1.5 py-0.5 rounded-full font-bold leading-none">0</span>
             </button>
 
             <!-- たまにやるタスク -->
             <button type="button" data-tab="occasional" onclick="switchTab('occasional')"
-                class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-1 sm:px-2 rounded-[18px] text-[10px] sm:text-sm font-bold transition-all duration-200">
-                <span class="text-base sm:text-lg leading-none">🍀</span>
-                <span class="truncate max-w-full">たまにやること</span>
-                <span id="badge-occasional" class="badge-count text-[11px] px-1.5 py-0.5 rounded-full font-bold leading-none">0</span>
+                class="tab-btn w-full min-w-0 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-1 sm:px-2 rounded-[18px] text-[10px] sm:text-xs md:text-sm font-bold transition-all duration-200">
+                <span class="text-base sm:text-lg leading-none shrink-0">🍀</span>
+                <span class="truncate min-w-0 max-w-full">たまにやること</span>
+                <span id="badge-occasional" class="badge-count shrink-0 text-[11px] px-1.5 py-0.5 rounded-full font-bold leading-none">0</span>
             </button>
 
             <!-- 買うもの -->
             <button type="button" data-tab="shopping" onclick="switchTab('shopping')"
-                class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-1.5 sm:px-2 rounded-[18px] text-[11px] sm:text-sm font-bold transition-all duration-200">
-                <span class="text-base sm:text-lg leading-none">🛍️</span>
-                <span class="truncate max-w-full">買うもの</span>
-                <span id="badge-shopping" class="badge-count text-[11px] px-1.5 py-0.5 rounded-full font-bold leading-none">0</span>
+                class="tab-btn w-full min-w-0 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-1 sm:px-2 rounded-[18px] text-[10px] sm:text-xs md:text-sm font-bold transition-all duration-200">
+                <span class="text-base sm:text-lg leading-none shrink-0">🛍️</span>
+                <span class="truncate min-w-0 max-w-full">買うもの</span>
+                <span id="badge-shopping" class="badge-count shrink-0 text-[11px] px-1.5 py-0.5 rounded-full font-bold leading-none">0</span>
             </button>
 
             <!-- いつでもやるタスク -->
             <button type="button" data-tab="normal" onclick="switchTab('normal')"
-                class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-1.5 sm:px-2 rounded-[18px] text-[11px] sm:text-sm font-bold transition-all duration-200">
-                <span class="text-base sm:text-lg leading-none">📌</span>
-                <span class="truncate max-w-full">いつでも</span>
-                <span id="badge-normal" class="badge-count text-[11px] px-1.5 py-0.5 rounded-full font-bold leading-none">0</span>
+                class="tab-btn w-full min-w-0 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-1 sm:px-2 rounded-[18px] text-[10px] sm:text-xs md:text-sm font-bold transition-all duration-200">
+                <span class="text-base sm:text-lg leading-none shrink-0">📌</span>
+                <span class="truncate min-w-0 max-w-full">いつでも</span>
+                <span id="badge-normal" class="badge-count shrink-0 text-[11px] px-1.5 py-0.5 rounded-full font-bold leading-none">0</span>
             </button>
         </nav>
 
         <!-- タスク追加フォームカード -->
-        <section class="bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-pink-50 mb-5">
+        <section class="w-full bg-white rounded-[24px] p-4 sm:p-5 shadow-soft border border-pink-50 mb-5">
             <form id="add-task-form" onsubmit="handleAddTask(event)" class="flex flex-col gap-3">
                 <div class="flex items-center gap-2">
                     <input type="text" id="new-task-title" required maxlength="80"
@@ -237,14 +240,14 @@
             <div id="active-task-list" class="w-full flex flex-col gap-2.5"></div>
 
             <!-- 空状態メッセージ -->
-            <div id="empty-state" class="hidden bg-white/80 rounded-[24px] p-8 text-center border border-dashed border-pink-200 my-2">
+            <div id="empty-state" class="hidden w-full bg-white/80 rounded-[24px] p-8 text-center border border-dashed border-pink-200 my-2">
                 <div id="empty-emoji" class="text-4xl mb-2">🌸</div>
                 <p id="empty-title" class="text-sm sm:text-base font-bold text-cocoa mb-1">タスクはまだありません</p>
                 <p id="empty-desc" class="text-xs text-cocoaLight">上の入力欄から新しいタスクを追加してみてね！</p>
             </div>
 
             <!-- 完了済みエリア（「買うもの」「いつでも」で「下に移動する」モードかつ完了タスクがある場合） -->
-            <section id="completed-section" class="hidden mt-2 pt-4 border-t border-pink-100/80">
+            <section id="completed-section" class="hidden w-full mt-2 pt-4 border-t border-pink-100/80">
                 <div class="flex items-center justify-between px-2 mb-3">
                     <h2 class="text-xs sm:text-sm font-bold text-cocoaLight flex items-center gap-1.5">
                         <span>🎉 完了済み</span>
@@ -255,12 +258,12 @@
                         <span>🧹 完了済みを削除</span>
                     </button>
                 </div>
-                <div id="completed-task-list" class="flex flex-col gap-2"></div>
+                <div id="completed-task-list" class="w-full flex flex-col gap-2"></div>
             </section>
         </main>
 
         <!-- フッター -->
-        <footer class="mt-10 pt-4 pb-6 text-center flex flex-col items-center gap-3">
+        <footer class="w-full mt-10 pt-4 pb-6 text-center flex flex-col items-center gap-3">
             <p class="text-[11px] text-cocoaLight/60">データはブラウザに自動で保存されます 🐱</p>
         </footer>
     </div>
@@ -296,28 +299,28 @@
                 <!-- カテゴリ選択 -->
                 <div>
                     <label class="block text-xs font-bold text-cocoaLight mb-1.5">カテゴリ</label>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        <label class="cursor-pointer">
+                    <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <label class="w-full min-w-0 cursor-pointer">
                             <input type="radio" name="edit-category" value="daily" class="peer sr-only">
-                            <div class="text-center py-2 px-1 rounded-[14px] border border-pink-100 bg-[#FAF6F7] peer-checked:bg-pastelYellowLight peer-checked:border-pastelYellow peer-checked:font-bold text-xs sm:text-sm transition-all">
+                            <div class="w-full truncate text-center py-2 px-1 rounded-[14px] border border-pink-100 bg-[#FAF6F7] peer-checked:bg-pastelYellowLight peer-checked:border-pastelYellow peer-checked:font-bold text-[11px] sm:text-xs transition-all">
                                 ☀️ 毎日
                             </div>
                         </label>
-                        <label class="cursor-pointer">
+                        <label class="w-full min-w-0 cursor-pointer">
                             <input type="radio" name="edit-category" value="occasional" class="peer sr-only">
-                            <div class="text-center py-2 px-1 rounded-[14px] border border-pink-100 bg-[#FAF6F7] peer-checked:bg-pastelPinkLight peer-checked:border-pastelPink peer-checked:font-bold text-[11px] sm:text-xs transition-all">
+                            <div class="w-full truncate text-center py-2 px-1 rounded-[14px] border border-pink-100 bg-[#FAF6F7] peer-checked:bg-pastelPinkLight peer-checked:border-pastelPink peer-checked:font-bold text-[11px] sm:text-xs transition-all">
                                 🍀 たまにやること
                             </div>
                         </label>
-                        <label class="cursor-pointer">
+                        <label class="w-full min-w-0 cursor-pointer">
                             <input type="radio" name="edit-category" value="shopping" class="peer sr-only">
-                            <div class="text-center py-2 px-1 rounded-[14px] border border-pink-100 bg-[#FAF6F7] peer-checked:bg-mintGreenLight peer-checked:border-mintGreen peer-checked:font-bold text-xs sm:text-sm transition-all">
+                            <div class="w-full truncate text-center py-2 px-1 rounded-[14px] border border-pink-100 bg-[#FAF6F7] peer-checked:bg-mintGreenLight peer-checked:border-mintGreen peer-checked:font-bold text-[11px] sm:text-xs transition-all">
                                 🛍️ 買うもの
                             </div>
                         </label>
-                        <label class="cursor-pointer">
+                        <label class="w-full min-w-0 cursor-pointer">
                             <input type="radio" name="edit-category" value="normal" class="peer sr-only">
-                            <div class="text-center py-2 px-1 rounded-[14px] border border-pink-100 bg-[#FAF6F7] peer-checked:bg-lavenderLight peer-checked:border-lavender peer-checked:font-bold text-xs sm:text-sm transition-all">
+                            <div class="w-full truncate text-center py-2 px-1 rounded-[14px] border border-pink-100 bg-[#FAF6F7] peer-checked:bg-lavenderLight peer-checked:border-lavender peer-checked:font-bold text-[11px] sm:text-xs transition-all">
                                 📌 いつでも
                             </div>
                         </label>
